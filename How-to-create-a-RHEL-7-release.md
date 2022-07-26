@@ -29,6 +29,7 @@ The table below indicates how and what segment of the RHEL-7s version number sho
 
 <details>
   <summary>3. Update inspec.yml and README.md files.</summary>
+Ensure that the updated version of the RHEL-7 is updated in the inspec.yml and README.md files. Remember to update the files on Github using the following commands:
 
    - add changes: `git add .`
 
@@ -54,13 +55,14 @@ The table below indicates how and what segment of the RHEL-7s version number sho
        - `git push origin tag <tagNameSTIG>`
 
   **b. For updating STIG to a new version:**
-  - Create a release tag with annotations by doing the following. The annotation will be displayed in the release notes.
-    - (You can view RHEL-7 tags by writing `git tag`)
-    - Add the new release tag from step 2 (ex tag name full: `v1.2.1`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major version number as the STIG, but can have different minor or patch numbers.
-      - Ex: `git tag -a -m "Using STIG version v1.0.6" <tagNameFull>`
-   - Add the major release tag (ex tagNameSTIG: `v1`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation.
-      - Ex: `git tag -f -a -m "Using STIG version v1.0.6" <tagNameSTIG>`
-   - Push the tags to the remote repository. `git push --atomic origin <branch name> <tagNameFull> <tagNameMajor>`
+- Create a release tag with annotations by doing the following. The annotation will be displayed in the release notes.
+- (You can view RHEL-7 tags by writing `git tag`)
+- Add the new release tag from step 2 (ex tag name full: `v1.2.1`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major version number as the STIG, but can have different minor or patch numbers.
+- Ex: `git tag -a -m "Using STIG version v1.0.6" <tagNameFull>`
+- Add the major release tag (ex tagNameSTIG: `v1`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation.
+- Ex: `git tag -f -a -m "Using STIG version v1.0.6" <tagNameSTIG>`
+- Push the tags to the remote repository. `git push --atomic origin <branch name> <tagNameFull> <tagNameSTIG>`
+
 </details>
 
 <details>
