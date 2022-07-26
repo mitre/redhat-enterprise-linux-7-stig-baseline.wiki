@@ -39,7 +39,7 @@ The table below indicates how and what segment of the RHEL-7s version number sho
 <details>
   <summary>4. Updated RHEL-7 version based of the following criteria.</summary>
 
-  **a. For updating MINOR or PATCH version change:**
+  **a. For updating the same STIG version change:**
   - Create a release tag with annotations by doing the following. The annotation will be displayed in the release notes.
     - (You can view RHEL-7 tags by writing `git tag`)
     - Add the new release tag (ex tag name full: `v1.2.1`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major version number as the STIG, but can have different minor or patch numbers.
@@ -53,7 +53,7 @@ The table below indicates how and what segment of the RHEL-7s version number sho
        - `git push origin tag <tagNameFull>`
        - `git push origin tag <tagNameMajor>`
 
-  **b. For updating MAJOR version change:**
+  **b. For updating STIG to a new version:**
   - Create a release tag with annotations by doing the following. The annotation will be displayed in the release notes.
     - (You can view RHEL-7 tags by writing `git tag`)
     - Add the new release tag from step 2 (ex tag name full: `v1.2.1`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major version number as the STIG, but can have different minor or patch numbers.
