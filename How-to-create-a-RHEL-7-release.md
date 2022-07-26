@@ -16,7 +16,7 @@ Follow the steps listed below:
 <details>
   <summary>2. Determine the new RHEL-7 version.</summary>
 
-To determine the new RHEL-7 version number, first identify the latest version of the RHEL-7, found under the `Releases` section of the main [GitHub page](https://github.com/mitre/saf_action), then determine what segment of the version need to be incremented depending on the type of change. The RHEL-7 and STIG versioning follow the guidelines provided [Semantic Versioning 2.0.0](https://semver.org/)
+To determine the new RHEL-7 version number, first identify the latest version of the RHEL-7, found under the `Releases` section of the main [GitHub page](https://github.com/mitre/redhat-enterprise-linux-7-stig-baseline), then determine what segment of the version need to be incremented depending on the type of change. The RHEL-7 and STIG versioning follow the guidelines provided [Semantic Versioning 2.0.0](https://semver.org/)
 
 The table below indicates how and what segment of the RHEL-7s version number should be incremented based on applied changes to the STIG:
 | UPDATE  | RHEL-7 VERSION NUMBER |
