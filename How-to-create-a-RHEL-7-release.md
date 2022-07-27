@@ -67,6 +67,7 @@ Ensure that the updated release of RHEL-7 is updated in the inspec.yml and READM
 
 <details>
    <summary>5. Release the newly tagged version.</summary>
+
    - Click "Releases" on the main [GitHub page](https://github.com/mitre/redhat-enterprise-linux-7-stig-baseline)
    - Check to make sure that the release version at the top matches the one you've added
    - Take note of the hash value on the left side of the page
