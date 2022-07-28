@@ -16,39 +16,39 @@ Follow the steps listed below:
 <details>
   <summary>2. Determine the new RHEL-7 version.</summary>
 
-To determine the new RHEL-7 version number, first identify the latest version of the RHEL-7, found under the `Releases` section of the main [GitHub page](https://github.com/mitre/redhat-enterprise-linux-7-stig-baseline), then determine what segment of the version need to be incremented depending on the type of change. The RHEL-7 and STIG versioning follow the guidelines provided [Semantic Versioning 2.0.0](https://semver.org/)
-
-The table below indicates how and what segment of the RHEL-7s version number should be incremented based on applied changes to the STIG:
-| UPDATE  | RHEL-7 VERSION NUMBER |
-| --- | --- |
-| STIG new patch version | Increment RHEL-7 patch version |
-| STIG new minor version | Match RHEL-7 minor version to STIG |
-| STIG new major version | Match RHEL-7 major version to STIG |
-
+To determine the new RHEL-7 version number, first identify the latest version of the STIG, found at [public.cyber.mil/stigs](https://public.cyber.mil/stigs/downloads/). Then, find the the latest version of the RHEL-7 baseline, which can be found under the `Releases` section of the main [GitHub page](https://github.com/mitre/redhat-enterprise-linux-7-stig-baseline). The first two segments of the version numbers should match, however the third segment can be changed for RHEL-7. The RHEL-7 and STIG versioning follow the guidelines provided [Semantic Versioning 2.0.0](https://semver.org/)
 </details>
 
 <details>
   <summary>3. Update inspec.yml and README.md files.</summary>
-Ensure that the updated release of RHEL-7 is updated in the inspec.yml and README.md files. Remember to update the files on Github using the following commands:
+Ensure that the updated release of RHEL-7 is updated in the inspec.yml and README.md files. 
+<img width="707" alt="Screen Shot 2022-07-28 at 6 03 37 PM" src="https://user-images.githubusercontent.com/79539195/181647060-71cc8d01-6382-4a79-8cac-00734127599c.png">
+
+<img width="604" alt="Screen Shot 2022-07-28 at 6 04 21 PM" src="https://user-images.githubusercontent.com/79539195/181647110-7fb7882e-a405-4df4-a25c-f7d41ff7cba1.png">
+
+
+Remember to update the files on Github using the following commands:
 
    - add changes: `git add .`
 
    - commit changes: `git commit -s -m "Updated inspec.yml and README.md files to use new STIG version and updated RHEL-7 version number"`
+
+   - push changes to the repository: `git push`
 
 </details>
 
 <details>
   <summary>4. Updated RHEL-7 version based of the following criteria.</summary>
 
-  **a. For updating the same STIG version change:**
+  **a. For updating the profile corresponding to the same STIG version:**
   - Create a release tag with annotations by doing the following. The annotation will be displayed in the release notes.
     - (You can view RHEL-7 tags by writing `git tag`)
-    - Add the new release tag (ex tag name full: `v1.0.6`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major and minor version numbers as the STIG, but can have different patch numbers.
-      - Ex: `git tag -a -m "Using STIG version v1.0.6" <tagNameFull>`
-    - Delete previous major release tag (ex tag name major: `v1`) by running
+    - Add the new release tag (ex tag name full: `v3.7.1`) with an annotation. This tag name full is the new version of the RHEL-7, and is required to have the same major and minor version numbers as the STIG.
+      - Ex: `git tag -a -m "Using STIG version v3.7.1" <tagNameFull>`
+    - Delete previous major release tag (ex tag name STIG: `v3.7`) by running
       - Ex: `git push origin :refs/tags/<tagNameSTIG>`
-    - Re-add the major release tag (ex tag name major: `v1`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation. Notice this includes a force flag: `-f`.
-       - Ex: `git tag -f -a -m "Using STIG version v1.0.6" <tagNameSTIG>`
+    - Re-add the major release tag (ex tag name STIG: `v3.7`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation. Notice this includes a force flag: `-f`.
+       - Ex: `git tag -f -a -m "Using STIG version v3.7" <tagNameSTIG>`
     - Push the tags to the remote repository. `git push --atomic origin main <tagNameFull> <tagNameSTIG>`
     - If you receive an error when pushing the tag, try pushing individually with: 
        - `git push origin tag <tagNameFull>`
@@ -57,10 +57,10 @@ Ensure that the updated release of RHEL-7 is updated in the inspec.yml and READM
   **b. For updating STIG to a new version:**
 - Create a release tag with annotations by doing the following. The annotation will be displayed in the release notes.
 - (You can view RHEL-7 tags by writing `git tag`)
-- Add the new release tag from step 2 (ex tag name full: `v1.2.1`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major and minor version numbers as the STIG, but can have different patch numbers.
-- Ex: `git tag -a -m "Using STIG version v1.0.6" <tagNameFull>`
-- Add the major release tag (ex tagNameSTIG: `v1`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation.
-- Ex: `git tag -f -a -m "Using STIG version v1.0.6" <tagNameSTIG>`
+- Add the new release tag from step 2 (ex tag name full: `v3.7.0`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major and minor version numbers as the STIG, but can have different patch numbers.
+- Ex: `git tag -a -m "Using STIG version v3.7" <tagNameFull>`
+- Add the major release tag (ex tagNameSTIG: `v3.7`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation.
+- Ex: `git tag -f -a -m "Using STIG version v3.7" <tagNameSTIG>`
 - Push the tags to the remote repository. `git push --atomic origin <branch name> <tagNameFull> <tagNameSTIG>`
 
 </details>
@@ -74,11 +74,6 @@ Ensure that the updated release of RHEL-7 is updated in the inspec.yml and READM
    - Click the "Tags" tab at the top
    - Check to make sure that the tag at the top matches the release version
    - Compare the hash value from the "Releases" tab and make sure that it matches the corresponding tag hash value
-   - Wait for the `draft-release` workflow to complete.
-   - Click "Releases"
-   - Click on the newly drafted release and click the edit button to edit the draft
-   - If not already checked, check "Publish this release to the GitHub Marketplace"
-   - Click "Publish release"
 </details>
 
 <details>
