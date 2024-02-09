@@ -40,13 +40,13 @@ Remember to update the files on Github using the following commands:
 <details>
   <summary>4. Updated RHEL-7 version based of the following criteria.</summary>
 
-  **a. For updating the profile corresponding to the same STIG version:**
+  **a. For updating the profile when there is an existing tag:**
   - Create a release tag with annotations by doing the following. The annotation will be displayed in the release notes.
     - (You can view RHEL-7 tags by writing `git tag`)
     - Add the new release tag (ex tag name full: `v3.7.1`) with an annotation. This tag name full is the new version of the RHEL-7, and is required to have the same major and minor version numbers as the STIG.
       - Ex: `git tag -a -m "Using STIG version v3.7.1" <tagNameFull>`
-    - Delete previous major release tag (ex tag name STIG: `v3.7`) by running
-      - Ex: `git push origin :refs/tags/<tagNameSTIG>`
+    - Delete previous major release tag (ex old tag name STIG: `v3.7`) by running
+      - Ex: `git push origin :refs/tags/<oldtagNameSTIG>`
     - Re-add the major release tag (ex tag name STIG: `v3.7`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation. Notice this includes a force flag: `-f`.
        - Ex: `git tag -f -a -m "Using STIG version v3.7" <tagNameSTIG>`
     - Push the tags to the remote repository. `git push --atomic origin main <tagNameFull> <tagNameSTIG>`
@@ -54,12 +54,12 @@ Remember to update the files on Github using the following commands:
        - `git push origin tag <tagNameFull>`
        - `git push origin tag <tagNameSTIG>`
 
-  **b. For updating STIG to a new version:**
+  **b. For updating the profile tag when there is no existing tag:**
 - Create a release tag with annotations by doing the following. The annotation will be displayed in the release notes.
 - (You can view RHEL-7 tags by writing `git tag`)
-- Add the new release tag from step 2 (ex tag name full: `v3.7.0`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major and minor version numbers as the STIG, but can have different patch numbers.
+- Add the new release tag from step 2 (example tag name full: `v3.7.0`) with an annotation. This tag name full is the new version of the RHEL-7, and is only required to have the same major and minor version numbers as the STIG, but can have different patch numbers.
 - Ex: `git tag -a -m "Using STIG version v3.7" <tagNameFull>`
-- Add the major release tag (ex tagNameSTIG: `v3.7`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation.
+- Add the major release tag (example tag name STIG: `v3.7`) to reference the latest RHEL-7 semantic version tag. You can use the same annotation.
 - Ex: `git tag -f -a -m "Using STIG version v3.7" <tagNameSTIG>`
 - Push the tags to the remote repository. `git push --atomic origin <branch name> <tagNameFull> <tagNameSTIG>`
 
